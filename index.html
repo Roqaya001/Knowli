@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة نولي - اختبارات تفاعلية</title>
+  <!-- خط عربي عصري -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- مكتبة القصاصات الورقية (Confetti) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/x-icon" href="ن.png">
+</head>
+<body>
+
+  <!-- القائمة العلوية (Navbar) -->
+  <header class="navbar">
+    <div class="nav-brand" onclick="showView('home-view')">
+     <img class="logo-icon" src="ن.png">
+      <h1>منصة نولي</h1>
+    </div>
+
+    <nav class="nav-links" id="nav-links">
+      <button class="nav-btn active" data-target="home-view">المواد الدراسية</button>
+      <button class="nav-btn" data-target="stats-view">سجل النتائج</button>
+      <button class="nav-btn" data-target="account-view" id="nav-account-btn">الحساب / تسجيل</button>
+    </nav>
+
+    <div class="nav-controls">
+      <button id="theme-toggle" class="icon-btn" title="تبديل المظهر">🌙</button>
+      <button id="mobile-menu-btn" class="icon-btn mobile-only">☰</button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+
+    <!-- 1. صفحة المواد الدراسية (Home View) -->
+    <section id="home-view" class="view active fade-in">
+      <div class="hero-banner">
+        <h2 id="welcome-user">أهلاً بك في منصة نولي!</h2>
+        <p id="welcome-subtitle">اختر المادة الدراسية ثم حدد الفرع لبدء الاختبار التفاعلي وحفظ تقدمك.</p>
+        <div id="special-level-banner" class="special-banner hidden"></div>
+      </div>
+      <div class="subjects-grid" id="subjects-grid">
+        <!-- يتم توليد المواد تلقائياً بواسطة JS -->
+      </div>
+    </section>
+
+    <!-- 2. صفحة الفروع (Subtopics View) -->
+    <section id="subtopics-view" class="view fade-in">
+      <button class="back-btn" onclick="showView('home-view')">➔ العودة إلى المواد</button>
+      <div class="section-header">
+        <h2 id="selected-subject-title">عنوان المادة</h2>
+        <p id="subtopic-level-note">اختر الفرع الذي ترغب في التدرب عليه:</p>
+      </div>
+      <div class="subtopics-grid" id="subtopics-grid">
+        <!-- يتم توليد الفروع تلقائياً بواسطة JS -->
+      </div>
+    </section>
+
+    <!-- 3. صفحة الاختبار (Quiz View) -->
+    <section id="quiz-view" class="view fade-in">
+      <div class="quiz-header">
+        <button class="back-btn" onclick="showView('subtopics-view')">➔ إنهاء والعودة</button>
+        <div class="quiz-info">
+          <span id="quiz-topic-badge" class="badge">المادة - الفرع</span>
+          <span id="question-counter" class="counter">السؤال 1 من 3</span>
+        </div>
+      </div>
+
+      <!-- شريط التقدم -->
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+      </div>
+
+      <!-- بطاقة السؤال -->
+      <div class="quiz-card">
+        <h3 id="question-text" class="question-text">نص السؤال هنا؟</h3>
+        
+        <!-- شريط الإجابات التفاعلي -->
+        <div class="interactive-answer-bar" id="options-container">
+          <!-- الخيارات تُضاف هنا -->
+        </div>
+
+        <div id="feedback-box" class="feedback-box hidden"></div>
+
+        <div class="quiz-footer">
+          <button id="next-question-btn" class="primary-btn hidden" onclick="nextQuestion()">السؤال التالي ⬅</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. صفحة النتيجة النهائية (Result View) -->
+    <section id="result-view" class="view fade-in">
+      <div class="result-card">
+        <div class="trophy-icon">🏆</div>
+        <h2>أحسنت! لقد أنهيت الاختبار</h2>
+        <p id="result-subtitle">نتيجتك في هذا الفرع:</p>
+        
+        <div class="score-circle">
+          <span id="final-score-text">0 / 0</span>
+          <small id="final-percentage">0%</small>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn" onclick="restartQuiz()">إعادة الاختبار 🔄</button>
+          <button class="secondary-btn" onclick="showView('home-view')">اختيار مادة أخرى</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. صفحة الحساب والتسجيل (Account / Signup View) -->
+    <section id="account-view" class="view fade-in">
+      <!-- نموذج التسجيل -->
+      <div id="signup-container" class="auth-card">
+        <h2>إنشاء حساب جديد</h2>
+        <p>سجل بياناتك لحفظ درجاتك وتخصيص الأسئلة حسب مرحلتك الدراسية.</p>
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="username">الاسم الكامل</label>
+            <input type="text" id="username" placeholder="أدخل اسمك هنا..." required />
+          </div>
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" placeholder="example@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="grade">المرحلة الدراسية</label>
+            <select id="grade">
+              <option value="primary">المرحلة الابتدائية</option>
+              <option value="middle">المرحلة المتوسطة</option>
+              <option value="secondary">المرحلة الثانوية</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-btn full-width">حفظ وإنشاء الحساب</button>
+        </form>
+      </div>
+
+      <!-- ملف المستخدم بعد التسجيل -->
+      <div id="profile-container" class="auth-card hidden">
+        <div class="profile-avatar">👨🏻‍🎓</div>
+        <h2 id="profile-name">اسم المستخدم</h2>
+        <p id="profile-email" class="muted-text">email@example.com</p>
+        <span id="profile-grade" class="badge">المرحلة الدراسية</span>
+        <div id="special-profile-perk" class="special-perk-box"></div>
+        
+        <div class="profile-stats-summary">
+          <div class="stat-box">
+            <h4 id="total-quizzes-taken">0</h4>
+            <span>اختبارات مكتملة</span>
+          </div>
+          <div class="stat-box">
+            <h4 id="average-score">0%</h4>
+            <span>متوسط الدرجات</span>
+          </div>
+        </div>
+
+        <button class="danger-btn" onclick="logoutUser()">تسجيل الخروج وحذف البيانات</button>
+      </div>
+    </section>
+
+    <!-- 6. صفحة سجل النتائج المحفوظة (Stats View) -->
+    <section id="stats-view" class="view fade-in">
+      <div class="section-header history-header">
+        <div>
+          <h2>سجل النتائج المحفوظة</h2>
+          <p>يتم حفظ جميع نتائجك تلقائياً حتى بعد تحديث الصفحة.</p>
+        </div>
+        <button id="delete-history-btn" class="danger-btn" onclick="deleteQuizHistory()">حذف سجل الاختبارات نهائياً 🗑️</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <!-- السجل يُضاف هنا -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
