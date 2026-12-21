@@ -655,9 +655,13 @@ async function restoreCloudSession(email) {
       return;
     }
     currentUser = await res.json();
+    const themeBtn = document.getElementById("theme-toggle");
     if (currentUser.theme === "dark") {
       document.body.classList.add("dark-mode");
-      document.getElementById("theme-toggle").textContent = "☀️";
+      if (themeBtn) themeBtn.textContent = "☀️";
+    } else {
+      document.body.classList.remove("dark-mode");
+      if (themeBtn) themeBtn.textContent = "🌙";
     }
     await fetchAndRenderHistory();
     updateAccountUI();
@@ -671,7 +675,7 @@ document.getElementById("signup-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const userData = {
     name: document.getElementById("username").value.trim(),
-    email: document.getElementById("email").value.trim(),
+    email: document.getElementById("email").value.trim().toLowerCase(),
     grade: document.getElementById("grade").value
   };
 
@@ -744,9 +748,27 @@ function updateAccountUI() {
   }
 }
 
-async function logoutUser() {
+// تسجيل الخروج فقط (يحفظ الحساب والنتائج في قاعدة البيانات)
+function logoutUser() {
   if (!currentUser) return;
-  if (confirm("هل أنت متأكد من تسجيل الخروج وحذف بيانات الحساب؟")) {
+  if (confirm("هل أنت متأكد من تسجيل الخروج؟ ستبقى بياناتك ونتائجك محفوظة.")) {
+    clearEmailCookie();
+    currentUser = null;
+    quizHistory = [];
+    document.body.classList.remove("dark-mode");
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) themeBtn.textContent = "🌙";
+    updateAccountUI();
+    renderSubjects();
+    renderHistory();
+    showToast("تم تسجيل الخروج بنجاح");
+  }
+}
+
+// حذف الحساب نهائياً (استخدمها فقط إذا أضفت زر حذف منفصل)
+async function deleteAccount() {
+  if (!currentUser) return;
+  if (confirm("تحذير: سيتم حذف الحساب وجميع النتائج نهائياً. هل أنت متأكد؟")) {
     try {
       await fetch(`/api/user/${encodeURIComponent(currentUser.email)}`, { method: "DELETE" });
     } catch (err) {
@@ -755,6 +777,9 @@ async function logoutUser() {
     clearEmailCookie();
     currentUser = null;
     quizHistory = [];
+    document.body.classList.remove("dark-mode");
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) themeBtn.textContent = "🌙";
     updateAccountUI();
     renderSubjects();
     renderHistory();
