@@ -29,6 +29,15 @@ body.dark-mode {
   --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
 }
 
+body.dark-mode input:-webkit-autofill,
+body.dark-mode input:-webkit-autofill:hover,
+body.dark-mode input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-color) inset;
+  -webkit-text-fill-color: var(--text-main);
+  caret-color: var(--text-main);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
