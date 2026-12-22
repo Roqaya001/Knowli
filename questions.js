@@ -161,9 +161,9 @@ const quizDatabase = [
   },
   {
     id: "astronomy",
-    name: "علم الفلك",
+    name: "الأدب العربي",
     icon: "🔭",
-    desc: "فصول، وحدات، ودروس علم الفلك",
-    trimesters: buildDefaultTrimesters("علم الفلك", "المجموعة الشمسية والنجوم")
+    desc: "فصول، وحدات، ودروس الأدب العربي",
+    trimesters: buildDefaultTrimesters("الأدب العربي", "المجموعة الشمسية والنجوم")
   }
 ];
