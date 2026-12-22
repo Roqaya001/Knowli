@@ -1,14 +1,14 @@
 // ================= إعدادات الصفوف (4 - 12) والشعب =================
 const gradeConfig = {
-  "4":  { label: "الصف 4 (الرابعة ابتدائي)", cycle: "primary" },
-  "5":  { label: "الصف 5 (الخامسة ابتدائي)", cycle: "primary" },
-  "6":  { label: "الصف 6 (الأولى متوسط)", cycle: "middle" },
-  "7":  { label: "الصف 7 (الثانية متوسط)", cycle: "middle" },
-  "8":  { label: "الصف 8 (الثالثة متوسط)", cycle: "middle" },
-  "9":  { label: "الصف 9 (الرابعة متوسط)", cycle: "middle" },
-  "10": { label: "الصف 10 (الأولى ثانوي)", cycle: "secondary1" },
-  "11": { label: "الصف 11 (الثانية ثانوي)", cycle: "secondary23" },
-  "12": { label: "الصف 12 (الثالثة ثانوي)", cycle: "secondary23" }
+  "4":  { label: "الرابعة ابتدائي", cycle: "primary" },
+  "5":  { label: "الخامسة ابتدائي", cycle: "primary" },
+  "6":  { label: "الأولى متوسط", cycle: "middle" },
+  "7":  { label: "الثانية متوسط", cycle: "middle" },
+  "8":  { label: "الثالثة متوسط", cycle: "middle" },
+  "9":  { label: "الرابعة متوسط", cycle: "middle" },
+  "10": { label: "الأولى ثانوي", cycle: "secondary1" },
+  "11": { label: "الثانية ثانوي", cycle: "secondary23" },
+  "12": { label: "الثالثة ثانوي", cycle: "secondary23" }
 };
 
 const branchesByGrade = {
