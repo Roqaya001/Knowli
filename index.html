@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة نولي - اختبارات تفاعلية</title>
-  <!-- خط عربي عصري -->
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <!-- مكتبة القصاصات الورقية (Confetti) -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/x-icon" href="ن.png">
@@ -16,12 +14,13 @@
   <!-- القائمة العلوية (Navbar) -->
   <header class="navbar">
     <div class="nav-brand" onclick="showView('home-view')">
-     <img class="logo-icon" src="ن.png">
+      <img class="logo-icon" src="ن.png" alt="شعار نولي">
       <h1>منصة نولي</h1>
     </div>
 
     <nav class="nav-links" id="nav-links">
       <button class="nav-btn active" data-target="home-view">المواد الدراسية</button>
+      <button class="nav-btn" data-target="exercises-view">تمارين</button>
       <button class="nav-btn" data-target="stats-view">سجل النتائج</button>
       <button class="nav-btn" data-target="account-view" id="nav-account-btn">الحساب / تسجيل</button>
     </nav>
@@ -39,52 +38,60 @@
     <section id="home-view" class="view active fade-in">
       <div class="hero-banner">
         <h2 id="welcome-user">أهلاً بك في منصة نولي!</h2>
-        <p id="welcome-subtitle">اختر المادة الدراسية ثم حدد الفرع لبدء الاختبار التفاعلي وحفظ تقدمك.</p>
+        <p id="welcome-subtitle">اختر المادة الدراسية ثم حدد الفصل والوحدة والدرس لبدء الاختبار التفاعلي.</p>
         <div id="special-level-banner" class="special-banner hidden"></div>
       </div>
-      <div class="subjects-grid" id="subjects-grid">
-        <!-- يتم توليد المواد تلقائياً بواسطة JS -->
-      </div>
+      <div class="subjects-grid" id="subjects-grid"></div>
     </section>
 
-    <!-- 2. صفحة الفروع (Subtopics View) -->
-    <section id="subtopics-view" class="view fade-in">
+    <!-- 2A. صفحة الفصول الدراسية للاختبارات -->
+    <section id="trimesters-view" class="view fade-in">
       <button class="back-btn" onclick="showView('home-view')">➔ العودة إلى المواد</button>
       <div class="section-header">
-        <h2 id="selected-subject-title">عنوان المادة</h2>
-        <p id="subtopic-level-note">اختر الفرع الذي ترغب في التدرب عليه:</p>
+        <h2 id="trimester-subject-title">عنوان المادة</h2>
+        <p id="trimester-context-note">اختر الفصل الدراسي:</p>
       </div>
-      <div class="subtopics-grid" id="subtopics-grid">
-        <!-- يتم توليد الفروع تلقائياً بواسطة JS -->
+      <div class="cards-grid" id="trimesters-grid"></div>
+    </section>
+
+    <!-- 2B. صفحة الوحدات الدراسية للاختبارات -->
+    <section id="units-view" class="view fade-in">
+      <button class="back-btn" onclick="showView('trimesters-view')">➔ العودة إلى الفصول</button>
+      <div class="section-header">
+        <h2 id="units-title">الوحدات الدراسية</h2>
+        <p id="units-note">اختر الوحدة:</p>
       </div>
+      <div class="cards-grid" id="units-grid"></div>
+    </section>
+
+    <!-- 2C. صفحة الدروس للاختبارات -->
+    <section id="lessons-view" class="view fade-in">
+      <button class="back-btn" onclick="showView('units-view')">➔ العودة إلى الوحدات</button>
+      <div class="section-header">
+        <h2 id="lessons-title">الدروس</h2>
+        <p id="lessons-note">اختر درساً واحداً لبدء اختبار خاص به فقط:</p>
+      </div>
+      <div class="cards-grid" id="lessons-grid"></div>
     </section>
 
     <!-- 3. صفحة الاختبار (Quiz View) -->
     <section id="quiz-view" class="view fade-in">
       <div class="quiz-header">
-        <button class="back-btn" onclick="showView('subtopics-view')">➔ إنهاء والعودة</button>
+        <button class="back-btn" onclick="showView('lessons-view')">➔ إنهاء والعودة إلى الدروس</button>
         <div class="quiz-info">
-          <span id="quiz-topic-badge" class="badge">المادة - الفرع</span>
-          <span id="question-counter" class="counter">السؤال 1 من 3</span>
+          <span id="quiz-topic-badge" class="badge">المادة • الفصل • الوحدة • الدرس</span>
+          <span id="question-counter" class="counter">السؤال 1 من 1</span>
         </div>
       </div>
 
-      <!-- شريط التقدم -->
       <div class="progress-bar-container">
         <div class="progress-bar-fill" id="progress-bar-fill"></div>
       </div>
 
-      <!-- بطاقة السؤال -->
       <div class="quiz-card">
         <h3 id="question-text" class="question-text">نص السؤال هنا؟</h3>
-        
-        <!-- شريط الإجابات التفاعلي -->
-        <div class="interactive-answer-bar" id="options-container">
-          <!-- الخيارات تُضاف هنا -->
-        </div>
-
+        <div class="interactive-answer-bar" id="options-container"></div>
         <div id="feedback-box" class="feedback-box hidden"></div>
-
         <div class="quiz-footer">
           <button id="next-question-btn" class="primary-btn hidden" onclick="nextQuestion()">السؤال التالي ⬅</button>
         </div>
@@ -96,26 +103,80 @@
       <div class="result-card">
         <div class="trophy-icon">🏆</div>
         <h2>أحسنت! لقد أنهيت الاختبار</h2>
-        <p id="result-subtitle">نتيجتك في هذا الفرع:</p>
-        
+        <p id="result-subtitle">نتيجتك في هذا الدرس:</p>
         <div class="score-circle">
           <span id="final-score-text">0 / 0</span>
           <small id="final-percentage">0%</small>
         </div>
-
         <div class="result-actions">
           <button class="primary-btn" onclick="restartQuiz()">إعادة الاختبار 🔄</button>
-          <button class="secondary-btn" onclick="showView('home-view')">اختيار مادة أخرى</button>
+          <button class="secondary-btn" onclick="showView('lessons-view')">اختيار درس آخر</button>
+          <button class="secondary-btn" onclick="showView('home-view')">المواد الدراسية</button>
         </div>
       </div>
     </section>
 
-    <!-- 5. صفحة الحساب والتسجيل (Account / Signup View) -->
+    <!-- 5A. صفحة التمارين (المواد الـ 8) -->
+    <section id="exercises-view" class="view fade-in">
+      <div class="hero-banner exercises-banner">
+        <h2>📘 بنك التمارين (PDF)</h2>
+        <p id="exercises-subtitle">اختر المادة لاستعراض الفصول، الوحدات، الدروس، وتحميل ملفات التمارين بصيغة PDF.</p>
+      </div>
+      <div class="subjects-grid" id="exercises-subjects-grid"></div>
+    </section>
+
+    <!-- 5B. فصول التمارين -->
+    <section id="exercises-trimesters-view" class="view fade-in">
+      <button class="back-btn" onclick="showView('exercises-view')">➔ العودة إلى مواد التمارين</button>
+      <div class="section-header">
+        <h2 id="ex-trimester-title">فصول التمارين</h2>
+        <p>اختر الفصل الدراسي:</p>
+      </div>
+      <div class="cards-grid" id="ex-trimesters-grid"></div>
+    </section>
+
+    <!-- 5C. وحدات التمارين -->
+    <section id="exercises-units-view" class="view fade-in">
+      <button class="back-btn" onclick="showView('exercises-trimesters-view')">➔ العودة إلى الفصول</button>
+      <div class="section-header">
+        <h2 id="ex-units-title">وحدات التمارين</h2>
+        <p>اختر الوحدة:</p>
+      </div>
+      <div class="cards-grid" id="ex-units-grid"></div>
+    </section>
+
+    <!-- 5D. دروس التمارين -->
+    <section id="exercises-lessons-view" class="view fade-in">
+      <button class="back-btn" onclick="showView('exercises-units-view')">➔ العودة إلى الوحدات</button>
+      <div class="section-header">
+        <h2 id="ex-lessons-title">دروس التمارين</h2>
+        <p>اختر الدرس لعرض ملفات PDF الخاصة به:</p>
+      </div>
+      <div class="cards-grid" id="ex-lessons-grid"></div>
+    </section>
+
+    <!-- 5E. عارض وتحميل ملفات PDF للدرس المختار (للقراءة والتحميل فقط) -->
+    <section id="exercises-pdf-view" class="view fade-in">
+      <button class="back-btn" onclick="showView('exercises-lessons-view')">➔ العودة إلى الدروس</button>
+      <div class="section-header">
+        <h2 id="pdf-lesson-title">ملفات PDF للدرس</h2>
+        <p id="pdf-lesson-meta">تحميل مباشر للملفات المعتمدة من الإدارة.</p>
+      </div>
+      <div id="pdf-list-container" class="pdf-list"></div>
+      <div id="pdf-viewer-frame-wrap" class="pdf-viewer-wrap hidden">
+        <div class="pdf-viewer-toolbar">
+          <span id="pdf-viewer-label">معاينة الملف</span>
+          <a id="pdf-direct-download" class="primary-btn" download>⬇ تحميل PDF</a>
+        </div>
+        <iframe id="pdf-viewer-frame" title="معاينة ملف التمارين PDF"></iframe>
+      </div>
+    </section>
+
+    <!-- 6. صفحة الحساب والتسجيل -->
     <section id="account-view" class="view fade-in">
-      <!-- نموذج التسجيل -->
       <div id="signup-container" class="auth-card">
-        <h2>إنشاء حساب جديد</h2>
-        <p>سجل بياناتك لحفظ درجاتك وتخصيص الأسئلة حسب مرحلتك الدراسية.</p>
+        <h2>إنشاء حساب أو تسجيل الدخول</h2>
+        <p>اختر صفك الدراسي (من 4 إلى 12) وشعبتك لتخصيص الدروس والتمارين.</p>
         <form id="signup-form">
           <div class="form-group">
             <label for="username">الاسم الكامل</label>
@@ -126,25 +187,35 @@
             <input type="email" id="email" placeholder="example@email.com" required />
           </div>
           <div class="form-group">
-            <label for="grade">المرحلة الدراسية</label>
-            <select id="grade">
-              <option value="primary">المرحلة الابتدائية</option>
-              <option value="middle">المرحلة المتوسطة</option>
-              <option value="secondary">المرحلة الثانوية</option>
+            <label for="grade">الصف الدراسي (4 - 12)</label>
+            <select id="grade" required>
+              <option value="4">الصف 4 (الرابعة ابتدائي)</option>
+              <option value="5">الصف 5 (الخامسة ابتدائي)</option>
+              <option value="6">الصف 6 (الأولى متوسط)</option>
+              <option value="7">الصف 7 (الثانية متوسط)</option>
+              <option value="8">الصف 8 (الثالثة متوسط)</option>
+              <option value="9">الصف 9 (الرابعة متوسط)</option>
+              <option value="10">الصف 10 (الأولى ثانوي)</option>
+              <option value="11">الصف 11 (الثانية ثانوي)</option>
+              <option value="12">الصف 12 (الثالثة ثانوي)</option>
             </select>
+          </div>
+          <div class="form-group hidden" id="branch-group">
+            <label for="branch">الشعبة الدراسية</label>
+            <select id="branch"></select>
           </div>
           <button type="submit" class="primary-btn full-width">حفظ وإنشاء الحساب</button>
         </form>
       </div>
 
-      <!-- ملف المستخدم بعد التسجيل -->
       <div id="profile-container" class="auth-card hidden">
         <div class="profile-avatar">👨🏻‍🎓</div>
         <h2 id="profile-name">اسم المستخدم</h2>
         <p id="profile-email" class="muted-text">email@example.com</p>
-        <span id="profile-grade" class="badge">المرحلة الدراسية</span>
+        <span id="profile-grade" class="badge">الصف الدراسي</span>
+        <span id="profile-branch" class="badge branch-badge hidden">الشعبة</span>
         <div id="special-profile-perk" class="special-perk-box"></div>
-        
+
         <div class="profile-stats-summary">
           <div class="stat-box">
             <h4 id="total-quizzes-taken">0</h4>
@@ -160,7 +231,7 @@
       </div>
     </section>
 
-    <!-- 6. صفحة سجل النتائج المحفوظة (Stats View) -->
+    <!-- 7. صفحة سجل النتائج المحفوظة -->
     <section id="stats-view" class="view fade-in">
       <div class="section-header history-header">
         <div>
@@ -169,9 +240,7 @@
         </div>
         <button id="delete-history-btn" class="danger-btn" onclick="deleteQuizHistory()">حذف سجل الاختبارات نهائياً 🗑️</button>
       </div>
-      <div id="history-list" class="history-list">
-        <!-- السجل يُضاف هنا -->
-      </div>
+      <div id="history-list" class="history-list"></div>
     </section>
 
   </main>
