@@ -80,7 +80,7 @@ const quizDatabase = [
   {
     id: "english",
     name: "اللغة الإنجليزية",
-    icon: "📚",
+    icon: "🇬🇧",
     desc: "فصول، وحدات، ودروس اللغة الإنجليزية",
     trimesters: buildDefaultTrimesters("اللغة الإنجليزية", "Reading & Vocabulary")
   },
@@ -133,8 +133,8 @@ const quizDatabase = [
   },
   {
     id: "chemistry",
-    name: "الكيمياء",
-    icon: "🧪",
+    name: "الفرنسية",
+    icon: "🇫🇷",
     desc: "فصول، وحدات، ودروس الكيمياء",
     trimesters: buildDefaultTrimesters("الكيمياء", "الذرة والتفاعلات")
   },
@@ -162,7 +162,7 @@ const quizDatabase = [
   {
     id: "astronomy",
     name: "الأدب العربي",
-    icon: "🔭",
+    icon: "📜",
     desc: "فصول، وحدات، ودروس الأدب العربي",
     trimesters: buildDefaultTrimesters("الأدب العربي", "المجموعة الشمسية والنجوم")
   }
