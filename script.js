@@ -265,7 +265,7 @@ function openUnits(trimester) {
 function openLessons(unit) {
   currentUnit = unit;
   document.getElementById("lessons-title").textContent = `${unit.name}`;
-  document.getElementById("lessons-note").textContent = "اختر درساً واحداً — الأسئلة ستكون خاصة بهذا الدرس فقط:";
+  document.getElementById("lessons-note").textContent = "اختر الدرس لبدأ الاختبار:";
 
   const grid = document.getElementById("lessons-grid");
   grid.innerHTML = "";
@@ -514,7 +514,7 @@ function openLessonPdfs(lesson) {
       <div class="pdf-item">
         <div>
           <h4>لا يوجد ملف PDF مرفوع لهذا الدرس حالياً</h4>
-          <small style="color:var(--text-muted);">يتم إضافة ملفات التمارين مباشرة من قِبل إدارة المنصة.</small>
+          <small style="color:var(--text-muted);">يتم إضافة ملفات التمارين مباشرة من قِبل إدارة المنصة</small>
         </div>
       </div>
     `;
@@ -582,7 +582,7 @@ async function deleteQuizHistory() {
       quizHistory = [];
       renderHistory();
       updateAccountUI();
-      showToast("تم حذف سجل الاختبارات نهائياً.");
+      showToast("تم حذف سجل الاختبارات نهائياً");
     }
   } catch (err) {
     console.error("Delete history failed:", err);
@@ -596,7 +596,7 @@ function renderHistory() {
 
   if (quizHistory.length === 0) {
     if (deleteBtn) deleteBtn.classList.add("hidden");
-    historyList.innerHTML = `<p style="text-align:center; color:var(--text-muted);">لا توجد اختبارات مسجلة حتى الآن.</p>`;
+    historyList.innerHTML = `<p style="text-align:center; color:var(--text-muted);">لا توجد اختبارات مسجلة حتى الآن</p>`;
     return;
   }
 
@@ -670,7 +670,7 @@ document.getElementById("signup-form").addEventListener("submit", async (e) => {
       await fetchAndRenderHistory();
       updateAccountUI();
       renderSubjects();
-      showToast("تم حفظ حسابك وتخصيص الصف والشعبة! 🎉");
+      showToast("تم حفظ حسابك بنجاح! 🎉");
     } else {
       const errData = await res.json().catch(() => ({}));
       showToast(errData.error || "حدث خطأ أثناء الحفظ!");
@@ -711,10 +711,10 @@ function updateAccountUI() {
 
     specialPerkBox.textContent = `المحتوى النشط: ${getUserContextLabel()}`;
     welcomeHeader.textContent = `أهلاً بك يا ${currentUser.name} في منصة نولي!`;
-    welcomeSubtitle.textContent = `أنت تتصفح الآن الدروس والتمارين الخاصة بـ${getUserContextLabel()}.`;
+    welcomeSubtitle.textContent = `أنت تتصفح الآن الدروس والتمارين الخاصة ب${getUserContextLabel()}.`;
     specialBanner.textContent = `🌟 ${getUserContextLabel()}`;
     specialBanner.classList.remove("hidden");
-    navAccountBtn.textContent = `👨🏻‍🎓 ${currentUser.name}`;
+    navAccountBtn.textContent = `🎓 ${currentUser.name}`;
 
     document.getElementById("total-quizzes-taken").textContent = quizHistory.length;
     if (quizHistory.length > 0) {
@@ -728,7 +728,7 @@ function updateAccountUI() {
     profileContainer.classList.add("hidden");
     branchBadge.classList.add("hidden");
     welcomeHeader.textContent = "أهلاً بك في منصة نولي!";
-    welcomeSubtitle.textContent = "اختر المادة الدراسية ثم حدد الفصل والوحدة والدرس لبدء الاختبار التفاعلي.";
+    welcomeSubtitle.textContent = "اختر المادة الدراسية ثم حدد الفصل والوحدة والدرس لبدء الاختبار.";
     specialBanner.classList.add("hidden");
     navAccountBtn.textContent = "الحساب / تسجيل";
   }

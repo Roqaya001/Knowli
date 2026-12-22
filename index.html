@@ -109,7 +109,7 @@
           <small id="final-percentage">0%</small>
         </div>
         <div class="result-actions">
-          <button class="primary-btn" onclick="restartQuiz()">إعادة الاختبار 🔄</button>
+          <button class="primary-btn" onclick="restartQuiz()">إعادة الاختبار</button>
           <button class="secondary-btn" onclick="showView('lessons-view')">اختيار درس آخر</button>
           <button class="secondary-btn" onclick="showView('home-view')">المواد الدراسية</button>
         </div>
@@ -119,8 +119,8 @@
     <!-- 5A. صفحة التمارين (المواد الـ 8) -->
     <section id="exercises-view" class="view fade-in">
       <div class="hero-banner exercises-banner">
-        <h2>📘 بنك التمارين (PDF)</h2>
-        <p id="exercises-subtitle">اختر المادة لاستعراض الفصول، الوحدات، الدروس، وتحميل ملفات التمارين بصيغة PDF.</p>
+        <h2> بنك التمارين </h2>
+        <p id="exercises-subtitle">اختر المادة لتحميل ملفات التمارين بصيغة PDF.</p>
       </div>
       <div class="subjects-grid" id="exercises-subjects-grid"></div>
     </section>
@@ -175,29 +175,29 @@
     <!-- 6. صفحة الحساب والتسجيل -->
     <section id="account-view" class="view fade-in">
       <div id="signup-container" class="auth-card">
-        <h2>إنشاء حساب أو تسجيل الدخول</h2>
-        <p>اختر صفك الدراسي (من 4 إلى 12) وشعبتك لتخصيص الدروس والتمارين.</p>
+        <h2>إنشاء حساب / تسجيل الدخول</h2>
+        <p>اختر صفك الدراسي لتخصيص الدروس والتمارين.</p>
         <form id="signup-form">
           <div class="form-group">
             <label for="username">الاسم الكامل</label>
             <input type="text" id="username" placeholder="أدخل اسمك هنا..." required />
           </div>
           <div class="form-group">
-            <label for="email">البريد الإلكتروني</label>
+            <label for="email"> (Gmail) البريد الإلكتروني</label>
             <input type="email" id="email" placeholder="example@email.com" required />
           </div>
           <div class="form-group">
             <label for="grade">الصف الدراسي (4 - 12)</label>
             <select id="grade" required>
-              <option value="4">الصف 4 (الرابعة ابتدائي)</option>
-              <option value="5">الصف 5 (الخامسة ابتدائي)</option>
-              <option value="6">الصف 6 (الأولى متوسط)</option>
-              <option value="7">الصف 7 (الثانية متوسط)</option>
-              <option value="8">الصف 8 (الثالثة متوسط)</option>
-              <option value="9">الصف 9 (الرابعة متوسط)</option>
-              <option value="10">الصف 10 (الأولى ثانوي)</option>
-              <option value="11">الصف 11 (الثانية ثانوي)</option>
-              <option value="12">الصف 12 (الثالثة ثانوي)</option>
+              <option value="4">الرابعة ابتدائي</option>
+              <option value="5">الخامسة ابتدائي</option>
+              <option value="6">الأولى متوسط</option>
+              <option value="7">الثانية متوسط</option>
+              <option value="8">الثالثة متوسط</option>
+              <option value="9">الرابعة متوسط</option>
+              <option value="10">الأولى ثانوي</option>
+              <option value="11">الثانية ثانوي</option>
+              <option value="12">الثالثة ثانوي</option>
             </select>
           </div>
           <div class="form-group hidden" id="branch-group">
@@ -209,7 +209,7 @@
       </div>
 
       <div id="profile-container" class="auth-card hidden">
-        <div class="profile-avatar">👨🏻‍🎓</div>
+        <div class="profile-avatar">🎓</div>
         <h2 id="profile-name">اسم المستخدم</h2>
         <p id="profile-email" class="muted-text">email@example.com</p>
         <span id="profile-grade" class="badge">الصف الدراسي</span>
@@ -236,9 +236,9 @@
       <div class="section-header history-header">
         <div>
           <h2>سجل النتائج المحفوظة</h2>
-          <p>يتم حفظ جميع نتائجك تلقائياً حتى بعد تحديث الصفحة.</p>
+          <p>يتم حفظ جميع نتائجك هنا</p>
         </div>
-        <button id="delete-history-btn" class="danger-btn" onclick="deleteQuizHistory()">حذف سجل الاختبارات نهائياً 🗑️</button>
+        <button id="delete-history-btn" class="danger-btn" onclick="deleteQuizHistory()">حذف سجل الاختبارات نهائياً</button>
       </div>
       <div id="history-list" class="history-list"></div>
     </section>
